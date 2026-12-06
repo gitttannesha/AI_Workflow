@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-mist: #eef1f5;
+  --color-sheet: #ffffff;
+  --color-paper: #fffdf8;
+  --color-ink: #16213a;
+  --color-ink-soft: #4d5873;
+  --color-line: #d6dce6;
+  --color-signal: #e8a317;
+  --color-signal-bg: #fdf1d6;
+  --color-signal-ink: #7a4b00;
+  --color-cobalt: #2c4fd8;
+  --color-cobalt-dark: #2140b5;
+  --color-good: #1f7a55;
+  --color-bad: #a4332b;
+  --color-bad-bg: #fbeae8;
+
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+}
+
+html {
+  background: var(--color-mist);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Reusable form and button styles */
+.field {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  background: var(--color-sheet);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+  color: var(--color-ink);
+}
+.field:focus-visible {
+  outline-offset: 0;
+  border-color: var(--color-cobalt);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 6px;
+  padding: 0.55rem 1rem;
+  font-weight: 600;
+  font-size: 0.925rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.btn-primary {
+  background: var(--color-cobalt);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-cobalt-dark);
+}
+.btn-quiet {
+  background: transparent;
+  color: var(--color-ink);
+  border-color: var(--color-line);
+}
+.btn-quiet:hover:not(:disabled) {
+  background: #e4e9f1;
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}

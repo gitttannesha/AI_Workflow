@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///D:/AI_Workflow/frontend/src/app/page.tsx"],"sourcesContent":["'use client';\n\nimport { useRouter } from 'next/navigation';\nimport { useEffect } from 'react';\n\n// Static export has no server redirect, so send people to the dashboard from the browser.\nexport default function Home() {\n  const router = useRouter();\n  useEffect(() => {\n    router.replace('/dashboard/');\n  }, [router]);\n  return <p className=\"p-8 text-ink-soft\">Loading…</p>;\n}\n"],"names":["Home","router","replace","className"],"mappings":";;;;;AAEA;AACA;;;AAHA;;;AAMe,SAASA;;IACtB,MAAMC,SAAS,IAAA,8JAAS;IACxB,IAAA,sLAAS;0BAAC;YACRA,OAAOC,OAAO,CAAC;QACjB;yBAAG;QAACD;KAAO;IACX,qBAAO,yMAAC;QAAEE,WAAU;kBAAoB;;;;;;AAC1C;GANwBH;;QACP,8JAAS;;;KADFA"}},
+    {"offset": {"line": 47, "column": 0}, "map": {"version":3,"sources":["file:///D:/AI_Workflow/frontend/node_modules/next/navigation.js"],"sourcesContent":["module.exports = require('./dist/client/components/navigation')\n"],"names":["module","exports"],"mappings":"AAAAA,OAAOC,OAAO","ignoreList":[0]}}]
+}
