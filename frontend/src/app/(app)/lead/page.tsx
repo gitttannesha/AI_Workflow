@@ -9,10 +9,14 @@ import { StatusBadge } from '@/components/StatusBadge';
 import { Timeline } from '@/components/Timeline';
 import { api } from '@/lib/api';
 import { useLoad } from '@/lib/use-load';
+import { canClose} from '@/lib/close';
 
 function LeadContent() {
   const id = useSearchParams().get('id');
   const [message, setMessage] = useState<string | null>(null);
+  const [confirming, setConfirming] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const [closeError, setCloseError] = useState<string | null>(null);
   // Wrapped so "still loading" (data is null) differs from "lead not found" (data.lead is null).
   const { data, error, reload, setData } = useLoad(
     () => (id ? api.getLead(id).then((lead) => ({ lead })) : Promise.resolve({ lead: null })),
@@ -45,6 +49,21 @@ function LeadContent() {
     );
   }
 
+  const closeThisLead = async () => {
+    setClosing(true);
+    setCloseError(null);
+    try {
+      const updated = await api.closeLead(lead.id);
+      setData({ lead: updated });
+      setMessage('Lead closed. No more follow-ups will be sent.');
+      setConfirming(false);
+    } catch (e) {
+      setCloseError(e instanceof Error ? e.message : 'Could not close this lead.');
+    } finally {
+      setClosing(false);
+    }
+  };
+
   return (
     <div className="space-y-8">
       <Link href="/leads/" className="inline-block text-sm text-ink-soft underline">
@@ -72,6 +91,50 @@ function LeadContent() {
       <p role="status" aria-live="polite" className="min-h-6 text-sm font-semibold text-good">
         {message}
       </p>
+      {canClose(lead.status) && (
+        <div className="flex flex-wrap items-center gap-3 text-sm">
+          {confirming ? (
+            <>
+              <span className="text-ink-soft">
+                Close this lead? All follow-ups for it will stop.
+              </span>
+              <button
+                type="button"
+                onClick={closeThisLead}
+                disabled={closing}
+                className="rounded border border-ink px-3 py-1.5 font-semibold disabled:opacity-60"
+              >
+                {closing ? 'Closing...' : 'Yes, close it'}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setConfirming(false);
+                  setCloseError(null);
+                }}
+                disabled={closing}
+                className="px-3 py-1.5 text-ink-soft underline"
+              >
+                Cancel
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirming(true)}
+              className="rounded border border-ink/30 px-3 py-1.5 font-semibold text-ink-soft hover:border-ink"
+            >
+              Close lead
+            </button>
+          )}
+          {closeError && (
+            <span role="alert" className="font-semibold text-red-700">
+              {closeError}
+            </span>
+          )}
+        </div>
+      )}
+
 
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <section aria-labelledby="emails" className="space-y-5">

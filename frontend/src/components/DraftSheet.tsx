@@ -44,9 +44,11 @@ export function DraftSheet({ followUp, leadEmail, onChanged }: Props) {
         <p className="text-sm text-ink-soft">
           {isDraft
             ? 'Draft, not sent yet'
-            : followUp.sentAt
-              ? `Sent ${formatDateTime(followUp.sentAt)}`
-              : 'Sent'}
+            : followUp.status === 'approved'
+              ? 'Approved, being sent'
+              : followUp.sentAt
+                ? `Sent ${formatDateTime(followUp.sentAt)}`
+                : 'Sent'}
         </p>
       </header>
 

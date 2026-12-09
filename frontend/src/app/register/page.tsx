@@ -70,13 +70,13 @@ export default function RegisterPage() {
             id="password"
             type="password"
             autoComplete="new-password"
-            minLength={6}
+            minLength={8}
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             className="field"
           />
-          <p className="mt-1 text-sm text-ink-soft">Use 6 or more characters.</p>
+          <p className="mt-1 text-sm text-ink-soft">Use 8 or more characters.</p>
         </div>
         {error && (
           <p role="alert" className="text-sm text-bad">

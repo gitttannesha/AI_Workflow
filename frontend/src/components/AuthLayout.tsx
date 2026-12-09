@@ -24,7 +24,7 @@ export function AuthLayout({ title, children }: { title: string; children: React
           <h1 className="font-display text-3xl">{title}</h1>
           {USE_MOCK && (
             <p className="mt-3 rounded-md bg-signal-bg px-3 py-2 text-sm text-signal-ink">
-              Demo mode: any email works, with a password of 6 or more characters. Data stays in
+              Demo mode: any email works, with a password of 8 or more characters. Data stays in
               this browser.
             </p>
           )}

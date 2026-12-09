@@ -109,6 +109,7 @@ export interface Api {
   saveDraft(followUpId: string, data: { subject: string; body: string }): Promise<FollowUp>;
   approveDraft(followUpId: string): Promise<LeadDetail>;
   regenerateDraft(followUpId: string): Promise<FollowUp>;
+  closeLead(leadId: string): Promise<LeadDetail>;
   importLeads(rows: ImportRow[]): Promise<ImportResult>;
   getCampaign(): Promise<Campaign>;
   updateCampaign(data: Omit<Campaign, 'id'>): Promise<Campaign>;

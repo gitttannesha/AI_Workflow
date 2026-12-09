@@ -15,7 +15,11 @@ import type {
 const BASE = (process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:4000').replace(/\/$/, '');
 export const TOKEN_KEY = 'leadflow-token';
 
-async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+async function request<T>(
+  path: string,
+  init: RequestInit = {},
+  opts: { nullOn404?: boolean } = {},
+): Promise<T> {
   const token = typeof window === 'undefined' ? null : window.localStorage.getItem(TOKEN_KEY);
   let res: Response;
   try {
@@ -31,7 +35,15 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new Error('Cannot reach the server. Check that the API is running.');
   }
 
-  if (res.status === 404) return null as T;
+  if (res.status === 404 && opts.nullOn404) return null as T;
+  if (res.status === 401 && token && typeof window !== 'undefined') {
+    // The saved login is no longer valid (expired or the account is gone): sign out.
+    window.localStorage.removeItem(TOKEN_KEY);
+    window.localStorage.removeItem('leadflow-user');
+    // A full page load is intended here: it runs outside React and resets all in-memory state.
+    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+    window.location.assign('/login/');
+  }
   if (!res.ok) {
     const body = (await res.json().catch(() => null)) as { error?: string } | null;
     throw new Error(body?.error ?? `Request failed (${res.status}).`);
@@ -51,7 +63,8 @@ export const httpApi: Api = {
     if (q) params.set('q', q);
     return request<Lead[]>(`/leads?${params.toString()}`);
   },
-  getLead: (id) => request<LeadDetail | null>(`/leads/${encodeURIComponent(id)}`),
+  getLead: (id) =>
+    request<LeadDetail | null>(`/leads/${encodeURIComponent(id)}`, {}, { nullOn404: true }),
   saveDraft: (id, data) =>
     request<FollowUp>(`/followups/${encodeURIComponent(id)}`, {
       method: 'PATCH',
@@ -61,6 +74,8 @@ export const httpApi: Api = {
     request<LeadDetail>(`/followups/${encodeURIComponent(id)}/approve`, { method: 'POST' }),
   regenerateDraft: (id) =>
     request<FollowUp>(`/followups/${encodeURIComponent(id)}/regenerate`, { method: 'POST' }),
+  closeLead: (id) =>
+    request<LeadDetail>(`/leads/${encodeURIComponent(id)}/close`, { method: 'POST' }),
   importLeads: (rows) => request<ImportResult>('/leads/import', json({ rows })),
   getCampaign: () => request<Campaign>('/campaign'),
   updateCampaign: (data) =>

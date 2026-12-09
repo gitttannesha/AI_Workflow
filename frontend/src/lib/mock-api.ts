@@ -12,6 +12,7 @@ import type {
   StatusHistoryItem,
   Stats,
 } from './types';
+import { canClose } from "./close";
 import { STATUS_ORDER } from './status';
 
 // In-browser fake backend. Data lives in localStorage so it survives refreshes.
@@ -353,7 +354,7 @@ export const mockApi: Api = {
     await wait();
     if (!name.trim()) throw new Error('Enter your name.');
     if (!email.includes('@')) throw new Error('Enter a valid email address.');
-    if (password.length < 6) throw new Error('Use a password with 6 or more characters.');
+    if (password.length < 8) throw new Error('Use a password with 8 or more characters.');
     return authFor(email, name);
   },
 
@@ -444,6 +445,30 @@ export const mockApi: Api = {
     fu.body = d.body;
     save(store);
     return fu;
+  },
+
+    async closeLead(leadId) {
+    await wait();
+    const store = load();
+    const lead = store.leads.find((l) => l.id === leadId);
+    if (!lead) throw new Error('Lead not found.');
+    if (!canClose(lead.status)) {
+      throw new Error(`A lead that is "${lead.status}" cannot be closed.`);
+    }
+    const now = new Date().toISOString();
+    store.history.push({
+      id: uid('hist'),
+      leadId: lead.id,
+      fromStatus: lead.status,
+      toStatus: 'closed',
+      changedBy: 'user',
+      note: 'Closed by you',
+      createdAt: now,
+    });
+    lead.status = 'closed';
+    lead.updatedAt = now;
+    save(store);
+    return detail(store, lead.id)!;
   },
 
   async importLeads(rows: ImportRow[]): Promise<ImportResult> {
