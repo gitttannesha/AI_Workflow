@@ -62,6 +62,7 @@ export const campaignBody = z
 
 export const followUpDraftBody = z.object({ sequenceNumber: z.number().int().min(1).max(2) });
 export const replyBody = z.object({ replyText: z.string().trim().min(1).max(5000) });
+export const byEmailQuery = z.object({ email });
 
 /** Parses or throws a ZodError, which the error handler turns into a 400. */
 export function parse<T>(schema: z.ZodType<T>, data: unknown): T {

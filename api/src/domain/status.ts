@@ -12,3 +12,6 @@ export const FOLLOW_UP_ELIGIBLE: readonly LeadStatus[] = ['contacted'];
 
 export const canSendTo = (s: LeadStatus) => SENDABLE_STATUSES.includes(s);
 export const isFollowUpEligible = (s: LeadStatus) => FOLLOW_UP_ELIGIBLE.includes(s);
+
+/** A lead can be closed by the user unless it already opted out or is already closed. */
+export const canClose = (s: LeadStatus) => s !== 'closed' && s !== 'unsubscribed';

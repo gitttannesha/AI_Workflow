@@ -185,6 +185,11 @@ export class MemoryRepository implements Repository {
     const l = this.leads.find((x) => x.id === leadId);
     return l ? this.strip(l) : null;
   }
+  
+    async findLeadsByEmail(email: string) {
+    const e = email.toLowerCase();
+    return this.leads.filter((l) => l.email === e).map((l) => this.strip(l));
+  }
 
   async setLeadScore(leadId: string, score: number) {
     const l = this.leads.find((x) => x.id === leadId);

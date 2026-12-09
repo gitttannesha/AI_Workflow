@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { conflict, notFound } from '../../lib/errors';
+import { closeLead } from '../../services/closing';
 import { processLeads, processNewLead } from '../../services/drafts';
 import type { RouteContext } from '../context';
 import { userIdOf } from '../middleware';
@@ -87,6 +88,10 @@ export function leadRoutes({ deps, requireAuth, aiLimiter, runInBackground }: Ro
       return;
     }
     res.json(after);
+  });
+
+    router.post('/leads/:id/close', async (req, res) => {
+    res.json(await closeLead(deps, userIdOf(res), String(req.params.id)));
   });
 
   return router;

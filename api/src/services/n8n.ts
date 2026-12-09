@@ -27,6 +27,18 @@ export async function leadForN8n(deps: ServiceDeps, leadId: string) {
   };
 }
 
+/** n8n has only the sender's address for an incoming reply. Prefer a lead we have already emailed. */
+export async function findLeadByEmail(deps: ServiceDeps, email: string) {
+  const matches = await deps.repo.findLeadsByEmail(email.trim().toLowerCase());
+  if (matches.length === 0) throw notFound('No lead with that email.');
+  const best = [...matches].sort(
+    (a, b) =>
+      Number(b.status === 'contacted') - Number(a.status === 'contacted') ||
+      b.updatedAt.localeCompare(a.updatedAt),
+  )[0];
+  return leadForN8n(deps, best.id);
+}
+
 /** n8n calls this after waiting. It writes the follow-up as a draft for the user to approve. */
 export async function createFollowUpDraft(
   deps: ServiceDeps,

@@ -213,6 +213,11 @@ export class PrismaRepository implements Repository {
     return l ? toLead(l) : null;
   }
 
+    async findLeadsByEmail(email: string) {
+    const rows = await this.db.lead.findMany({ where: { email: email.toLowerCase() } });
+    return rows.map(toLead);
+  }
+
   async setLeadScore(leadId: string, score: number) {
     await this.db.lead.update({ where: { id: leadId }, data: { score } });
   }

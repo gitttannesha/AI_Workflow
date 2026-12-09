@@ -72,6 +72,8 @@ export interface Repository {
   // system-level access (n8n, unsubscribe links): no owner check
   getLead(leadId: string): Promise<Lead | null>;
   getCampaignById(campaignId: string): Promise<Campaign | null>;
+    /** Every lead (across all users' campaigns) with this exact email. Email is stored lowercase. */
+  findLeadsByEmail(email: string): Promise<Lead[]>;
   setLeadScore(leadId: string, score: number): Promise<void>;
   /** Moves a lead to a new status and records it in the history. Same status is allowed (records a note). */
   changeStatus(
