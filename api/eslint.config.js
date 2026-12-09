@@ -8,6 +8,15 @@ module.exports = tseslint.config(
   ...tseslint.configs.recommended,
   prettier,
   {
+    rules: {
+      // A leading underscore means "intentionally unused" (Express error handlers need 4 arguments).
+      '@typescript-eslint/no-unused-vars': [
+        'error',
+        { argsIgnorePattern: '^_', varsIgnorePattern: '^_', ignoreRestSiblings: true },
+      ],
+    },
+  },
+  {
     files: ['**/*.js'],
     languageOptions: { sourceType: 'commonjs' },
     rules: { '@typescript-eslint/no-require-imports': 'off' },

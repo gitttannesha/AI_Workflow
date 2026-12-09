@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///D:/AI_Workflow/frontend/src/app/page.tsx"],"sourcesContent":["'use client';\n\nimport { useRouter } from 'next/navigation';\nimport { useEffect } from 'react';\n\n// Static export has no server redirect, so send people to the dashboard from the browser.\nexport default function Home() {\n  const router = useRouter();\n  useEffect(() => {\n    router.replace('/dashboard/');\n  }, [router]);\n  return <p className=\"p-8 text-ink-soft\">Loading…</p>;\n}\n"],"names":["Home","router","replace","className"],"mappings":";;;;;AAEA;AACA;AAHA;;;;AAMe,SAASA;IACtB,MAAMC,SAAS,IAAA,2JAAS;IACxB,IAAA,8NAAS,EAAC;QACRA,OAAOC,OAAO,CAAC;IACjB,GAAG;QAACD;KAAO;IACX,qBAAO,0PAAC;QAAEE,WAAU;kBAAoB;;;;;;AAC1C"}}]
-}

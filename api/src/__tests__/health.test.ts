@@ -1,8 +1,8 @@
 import request from 'supertest';
-import { createApp } from '../app';
+import { buildTestEnv } from './helpers';
 
 describe('GET /health', () => {
-  const app = createApp();
+  const { app } = buildTestEnv();
 
   it('returns 200 and ok status', async () => {
     const res = await request(app).get('/health');
@@ -14,5 +14,10 @@ describe('GET /health', () => {
     const res = await request(app).get('/nope');
     expect(res.status).toBe(404);
     expect(res.body).toEqual({ error: 'Not found' });
+  });
+
+  it('does not advertise Express', async () => {
+    const res = await request(app).get('/health');
+    expect(res.headers['x-powered-by']).toBeUndefined();
   });
 });
