@@ -3,6 +3,9 @@ node_modules/
 dist/
 coverage/
 *.log
+.next
+out/
+*.tsbuildinfo
 
 # Python
 .venv/
@@ -14,6 +17,7 @@ __pycache__/
 
 # Secrets (never commit)
 .env
+.env.local
 .env.*
 !.env.example
 
@@ -27,3 +31,6 @@ Thumbs.db
 pgdata/
 mongodata/
 n8n_data/
+
+
+test-leads.csv
